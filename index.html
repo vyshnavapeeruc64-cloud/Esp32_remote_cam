@@ -1,83 +1,32 @@
-<!doctype html>
-<html lang="en">
+
+<!DOCTYPE html>
+<html>
 <head>
-  <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#0b1220">
-  <title>RemoteCamera</title>
-  <link rel="stylesheet" href="style.css">
+  <title>My ESP32 Camera</title>
+  <style>
+    body {
+      background: #101820;
+      color: white;
+      font-family: Arial;
+      text-align: center;
+      padding: 20px;
+    }
+    img {
+      width: 100%;
+      max-width: 640px;
+      border-radius: 12px;
+    }
+  </style>
 </head>
 <body>
-  <main class="shell">
-    <header class="topbar">
-      <a class="brand" href="./" aria-label="RemoteCamera home">
-        <span class="brand-mark">RC</span>
-        <span>Remote<span class="brand-light">Camera</span></span>
-      </a>
-      <div class="top-actions">
-        <span class="privacy"><span class="privacy-dot"></span> Private viewer</span>
-      </div>
-    </header>
+  <h1>My Live Camera</h1>
+  <img id="camera" src="" alt="Camera stream">
 
-    <section class="intro">
-      <div>
-        <p class="eyebrow">CAMERA CONTROL CENTER</p>
-        <h1>Your camera,<br><span>wherever you are.</span></h1>
-        <p class="subheading">A simple live-view dashboard for your ESP32-S3 camera.</p>
-      </div>
-      <div class="device-pill"><span class="pulse"></span><span id="deviceState">Not connected</span></div>
-    </section>
-
-    <section class="viewer card" aria-label="Camera viewer">
-      <div class="card-heading">
-        <div>
-          <p class="eyebrow">LIVE VIEW</p>
-          <h2>Room camera</h2>
-        </div>
-        <span class="stream-label" id="streamState">STANDBY</span>
-      </div>
-      <div class="video-frame" id="videoFrame">
-        <div class="placeholder" id="placeholder">
-          <div class="camera-icon">◎</div>
-          <h3>Camera feed is not connected</h3>
-          <p>Enter your camera's local stream address below to test it.</p>
-        </div>
-        <img id="cameraFeed" alt="Live camera stream" hidden>
-      </div>
-      <div class="viewer-controls">
-        <div class="field">
-          <label for="streamUrl">Camera stream URL</label>
-          <input id="streamUrl" type="url" placeholder="http://192.168.1.100/stream" autocomplete="url">
-        </div>
-        <button id="connectBtn" class="button primary">Connect</button>
-        <button id="disconnectBtn" class="button secondary" disabled>Disconnect</button>
-      </div>
-      <p class="hint" id="helpText">Local testing only: your device and ESP32 must be on the same Wi-Fi. Remote access will be added through an authenticated cloud relay.</p>
-    </section>
-
-    <section class="info-grid">
-      <article class="card info-card">
-        <p class="eyebrow">HARDWARE</p>
-        <h3>ESP32-S3 + OV3660</h3>
-        <p>Camera device</p>
-      </article>
-      <article class="card info-card">
-        <p class="eyebrow">STREAM FORMAT</p>
-        <h3>MJPEG</h3>
-        <p>Motion JPEG over HTTP</p>
-      </article>
-      <article class="card info-card">
-        <p class="eyebrow">CONNECTION</p>
-        <h3 id="connectionValue">Waiting</h3>
-        <p id="connectionDetail">No stream selected</p>
-      </article>
-    </section>
-
-    <footer>
-      <span>RemoteCamera · Personal camera dashboard</span>
-      <span>Use only where monitoring is authorized and expected.</span>
-    </footer>
-  </main>
-  <script src="script.js"></script>
+  <script>
+    const cameraIP = "http://YOUR_ESP32_IP";
+    document.getElementById("camera").src =
+      cameraIP + "/stream";
+  </script>
 </body>
 </html>
